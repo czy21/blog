@@ -26,6 +26,13 @@ DISM /Online /Set-Edition:ServerDatacenter /ProductKey:<productKey> /AcceptEula
 |:--------|:----------|
 | Windows Server 2025 Standard      | TVRH6-WHNXV-R9WG3-9XRFY-MY832    |
 | Windows Server 2025 Datacenter    | D764K-2NDRG-47T6Q-P8T8W-YP6DF    |
+## TimeSync
+```powershell
+w32tm /config /manualpeerlist:"time.windows.com,0x8,ntp.aliyun.com,0x8" /syncfromflags:manual /reliable:NO /update
+Restart-Service w32time
+w32tm /resync /force
+w32tm /query /status
+```
 ## WinRM
 ```powershell
 # 快速配置 WinRM（开发环境）
